@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Skill checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile scripts
+        run: |
+          python -m py_compile scripts/cron_explain.py
+      - name: Smoke test
+        run: |
+          python scripts/cron_explain.py "30 7 * * 1-5" --from 2026-12-19T00:00:00 --count 3
+      - name: Check skill files
+        run: |
+          python - <<'PY'
+          import pathlib, sys
+          skills = sorted(pathlib.Path('.').rglob('SKILL.md'))
+          assert skills, 'no SKILL.md found'
+          for p in skills:
+              text = p.read_text(encoding='utf-8')
+              assert text.startswith('---'), f'{p}: missing frontmatter'
+              head = text.split('---', 2)[1]
+              assert 'name:' in head and 'description:' in head, f'{p}: frontmatter needs name and description'
+          for f in ['README.md', 'LICENSE']:
+              assert pathlib.Path(f).is_file(), f'missing {f}'
+          print(f'ok: {len(skills)} SKILL.md file(s) with frontmatter, README and LICENSE present')
+          PY
