@@ -1,5 +1,7 @@
 # Cron Schedule Explainer
 
+[![CI](https://github.com/arghhub666/cron-schedule-explainer/actions/workflows/ci.yml/badge.svg)](https://github.com/arghhub666/cron-schedule-explainer/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Agensi](https://img.shields.io/badge/Agensi-free_skill-7c3aed)](https://agensi.io/skills/cron-schedule-explainer)
+
 A free AI-agent skill that reads a cron expression and explains it in
 plain words, with the next run dates listed so you can check the
 reading against real calendar days. It also works the other way:
@@ -33,3 +35,19 @@ expression carries no time zone, so the zone of the machine matters,
 and what a specific daemon does inside a daylight saving gap varies.
 The skill reads and writes expressions; it does not edit your
 crontab.
+
+## What's inside
+
+This repository contains the complete free skill package:
+
+- `SKILL.md`
+- `scripts/cron_explain.py`
+- `references/traps.md`
+- `LICENSE` - MIT License
+- `.github/workflows/ci.yml` - automated checks that run on every push
+
+The same skill is also listed for free on Agensi: https://agensi.io/skills/cron-schedule-explainer
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2026 ARGH.
